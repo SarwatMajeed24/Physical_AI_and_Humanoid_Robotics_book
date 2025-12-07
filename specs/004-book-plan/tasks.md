@@ -97,7 +97,7 @@ This document breaks down the book plan into actionable tasks for implementation
 - [X] **VLA Integration**: Connect the output of the voice command node to the VLA inference node developed in Module 4.
 - [X] **Task Planning**: Develop a "task planner" node that receives the VLA's output and translates it into a sequence of ROS 2 actions (e.g., Nav2 goals, joint trajectories).
 - [X] **Navigation Execution**: Implement the logic to send goals from the task planner to the Nav2 stack to move the robot.
-- [ ] **Perception for Manipulation**: Implement an object detection node (using methods from Module 3) to precisely locate the target object for manipulation.
+- [X] **Perception for Manipulation**: Implement an object detection node (using methods from Module 3) to precisely locate the target object for manipulation.
 - [ ] **Manipulation Execution**: Implement the logic to control the robotic arm to pick up and place the detected object.
 - [ ] **End-to-End Test**: Create a final launch file and test script that runs the full "voice command -> action" sequence.
 

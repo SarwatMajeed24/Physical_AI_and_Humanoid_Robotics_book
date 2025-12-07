@@ -433,3 +433,125 @@ The Task Planner node's outputs are concrete ROS 2 commands, typically sent to d
 -   **Gripper Commands**: Simple `std_msgs/String` or custom messages can be used to open/close the gripper.
 
 The Task Planner is central to translating the "what" (from the VLA model) into the "how" (for the robot), making it an indispensable component of the autonomous humanoid system.
+
+## 5.6 Perception for Manipulation: Object Detection Node
+
+For a robot to interact intelligently with objects in its environment, it must first be able to accurately perceive them. This section describes the implementation of a dedicated ROS 2 node for object detection, building upon the principles and exercises from Module 3 (synthetic data generation for perception) and Module 4 (VLA fine-tuning, which can include object detection as a sub-task). This node will provide the necessary spatial information for the Task Planner to orchestrate manipulation tasks.
+
+### Goal
+To implement a ROS 2 object detection node that subscribes to camera feeds, processes them using a (conceptual) object detection model, and publishes the precise locations and poses of identified target objects.
+
+### Revisiting Module 3: Object Detection Foundations
+
+Recall from Module 3's "Hands-on Exercise: Object Detection in Isaac Sim" how we set up a simulated camera and generated synthetic data with bounding box annotations. The node we implement here will be the consumer of such data and will output structured information about the objects. The object detection model itself would ideally be one fine-tuned on a custom dataset generated using Isaac Sim's Replicator (as discussed in Module 4, Section 4.4).
+
+### Node Input: Camera Feeds
+
+The object detection node will subscribe to a raw camera image topic, typically published by Isaac Sim or a real robot's camera driver.
+
+-   **Topic**: `/camera/image_raw` (Type: `sensor_msgs/Image`)
+-   **Conversion**: Use `cv_bridge` to convert ROS 2 `Image` messages into OpenCV-compatible formats for processing.
+
+### Object Detection Model Integration (Conceptual)
+
+The core of this node is the object detection model. In a real system, this would involve loading a pre-trained or fine-tuned model (e.g., YOLO, SSD, or a custom model from PyTorch/TensorFlow).
+
+```python
+import rclpy
+from rclpy.node import Node
+from sensor_msgs.msg import Image
+from geometry_msgs.msg import PoseStamped # For object pose output
+# from custom_robot_msgs.msg import DetectedObject, DetectedObjectsArray # Example custom messages
+
+import cv2
+from cv_bridge import CvBridge
+import numpy as np
+import time
+
+# Conceptual Object Detection Model (replace with actual model loading/inference)
+class ObjectDetector:
+    def __init__(self, model_path="path/to/your/object_detection_model.pt"):
+        self.model = f"Loaded Object Detection Model from {model_path}"
+        # In a real scenario, load your PyTorch, TensorFlow, or ONNX model here
+        print(f"[{self.model}] Initialized.")
+
+    def detect_objects(self, image_np):
+        # Perform actual object detection inference here
+        # For conceptual example, simulate detection
+        time.sleep(0.1) # Simulate inference time
+        detected_objects = []
+        # Mock detection: if a "red block" is expected
+        if np.random.rand() > 0.3: # Simulate occasional detection
+            mock_pose = PoseStamped()
+            mock_pose.header.stamp = Node.get_clock(self).now().to_msg()
+            mock_pose.header.frame_id = "camera_link" # Pose relative to camera
+            mock_pose.pose.position.x = 0.5 + np.random.uniform(-0.1, 0.1)
+            mock_pose.pose.position.y = 0.1 + np.random.uniform(-0.05, 0.05)
+            mock_pose.pose.position.z = 0.8 + np.random.uniform(-0.05, 0.05)
+            mock_pose.pose.orientation.w = 1.0
+            detected_objects.append({'label': 'red_block', 'score': 0.95, 'pose': mock_pose})
+            print(f"[ObjectDetector] Mock detected red block.")
+        return detected_objects
+
+class ObjectDetectionNode(Node):
+    def __init__(self):
+        super().__init__('object_detection_node')
+        self.get_logger().info('Object Detection Node starting...')
+
+        self.bridge = CvBridge()
+        self.detector = ObjectDetector(model_path="path/to/my_fine_tuned_vla_perception.pt")
+
+        # Subscription to camera image feed
+        self.image_subscription = self.create_subscription(
+            Image,
+            '/camera/image_raw',
+            self.image_callback,
+            10
+        )
+
+        # Publisher for detected object poses
+        self.object_pose_publisher = self.create_publisher(
+            PoseStamped, # Or DetectedObject, DetectedObjectsArray
+            '/detected_object_pose',
+            10
+        )
+        self.get_logger().info('Object Detection Node initialized.')
+
+    def image_callback(self, msg):
+        self.get_logger().debug('Received image for object detection.')
+        try:
+            cv_image = self.bridge.imgmsg_to_cv2(msg, "bgr8")
+            
+            # Perform object detection
+            detected_objects = self.detector.detect_objects(cv_image)
+
+            for obj in detected_objects:
+                # Publish the pose of the detected object
+                # For simplicity, we assume the mock_pose already includes frame_id and stamp
+                self.object_pose_publisher.publish(obj['pose'])
+                self.get_logger().info(f"Published detected object '{obj['label']}' at {obj['pose'].pose.position.x:.2f}, {obj['pose'].pose.position.y:.2f}, {obj['pose'].pose.position.z:.2f}")
+
+        except Exception as e:
+            self.get_logger().error(f"Error in image callback or object detection: {e}")
+
+def main(args=None):
+    rclpy.init(args=args)
+    object_detection_node = ObjectDetectionNode()
+    rclpy.spin(object_detection_node)
+    object_detection_node.destroy_node()
+    rclpy.shutdown()
+
+if __name__ == '__main__':
+    main()
+```
+
+### Output: Detected Object Poses
+
+The `ObjectDetectionNode` publishes `geometry_msgs/PoseStamped` messages on the `/detected_object_pose` topic. Each message represents the detected pose (position and orientation) of an object relative to a known frame (e.g., `camera_link`).
+
+This structured output is crucial for the **Task Planner**, allowing it to:
+-   **Identify target objects**: Based on `object_id` from the VLA model.
+-   **Obtain precise locations**: Use the `PoseStamped` to know exactly where the robot needs to reach.
+-   **Inform motion planning**: Provide target poses for `MoveIt!` to plan collision-free paths.
+
+This node effectively gives the autonomous humanoid the "eyes" it needs to interact with its physical surroundings, enabling intelligent manipulation tasks.
