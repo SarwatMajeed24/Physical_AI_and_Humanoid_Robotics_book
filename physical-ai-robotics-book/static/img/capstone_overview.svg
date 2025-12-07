@@ -1,0 +1,20 @@
+<svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="200" height="150" fill="#f0f0f0"/>
+  <text x="50%" y="20%" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">Capstone Overview</text>
+  <rect x="10" y="40" width="40" height="20" fill="#a0e0a0"/>
+  <text x="30" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Voice</text>
+  <rect x="60" y="40" width="40" height="20" fill="#e0a0a0"/>
+  <text x="80" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Perception</text>
+  <rect x="110" y="40" width="40" height="20" fill="#a0a0e0"/>
+  <text x="130" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Nav.</text>
+  <rect x="160" y="40" width="40" height="20" fill="#e0a0e0"/>
+  <text x="180" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Manip.</text>
+  <line x1="50" y1="50" x2="60" y2="50" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="100" y1="50" x2="110" y2="50" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <line x1="150" y1="50" x2="160" y2="50" stroke="#333" stroke-width="2" marker-end="url(#arrowhead)"/>
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="0" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#333" />
+    </marker>
+  </defs>
+</svg>

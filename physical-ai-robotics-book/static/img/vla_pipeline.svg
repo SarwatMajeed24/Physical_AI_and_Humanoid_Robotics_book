@@ -1,0 +1,24 @@
+<svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="200" height="150" fill="#f0f0f0"/>
+  <text x="50%" y="20%" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">VLA Pipeline</text>
+  <rect x="10" y="40" width="40" height="20" fill="#a0e0a0"/>
+  <text x="30" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Voice</text>
+  <rect x="60" y="40" width="40" height="20" fill="#e0a0a0"/>
+  <text x="80" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Whisper</text>
+  <rect x="110" y="40" width="40" height="20" fill="#a0a0e0"/>
+  <text x="130" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">LLM</text>
+  <rect x="160" y="40" width="40" height="20" fill="#e0a0a0"/>
+  <text x="180" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Action</text>
+  <line x1="50" y1="50" x2="60" y2="50" stroke="#333" stroke-width="2"/>
+  <line x1="100" y1="50" x2="110" y2="50" stroke="#333" stroke-width="2"/>
+  <line x1="150" y1="50" x2="160" y2="50" stroke="#333" stroke-width="2"/>
+  <rect x="10" y="80" width="40" height="20" fill="#a0e0a0"/>
+  <text x="30" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Vision</text>
+  <rect x="60" y="80" width="40" height="20" fill="#e0a0a0"/>
+  <text x="80" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">CV</text>
+  <rect x="110" y="80" width="40" height="20" fill="#a0a0e0"/>
+  <text x="130" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Objects</text>
+  <line x1="50" y1="90" x2="60" y2="90" stroke="#333" stroke-width="2"/>
+  <line x1="100" y1="90" x2="110" y2="90" stroke="#333" stroke-width="2"/>
+  <line x1="130" y1="60" x2="130" y2="80" stroke="#333" stroke-width="2"/>
+</svg>

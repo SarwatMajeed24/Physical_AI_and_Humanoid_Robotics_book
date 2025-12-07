@@ -1,0 +1,121 @@
+/**
+ * Any CSS you add here will be applied to all pages of your Docusaurus site.
+ */
+
+/* Color Palette */
+:root {
+  --ifm-color-primary: #00008B; /* Deep Blue */
+  --ifm-color-primary-dark: #00006B;
+  --ifm-color-primary-darker: #00005A;
+  --ifm-color-primary-darkest: #000040;
+  --ifm-color-primary-light: #0000AA;
+  --ifm-color-primary-lighter: #0000BB;
+  --ifm-color-primary-lightest: #0000D0;
+
+  --ifm-color-secondary: #00FFFF; /* Electric Cyan - accent */
+  --ifm-color-secondary-dark: #00CCCC;
+  --ifm-color-secondary-darker: #00BBBB;
+  --ifm-color-secondary-darkest: #009999;
+  --ifm-color-secondary-light: #33FFFF;
+  --ifm-color-secondary-lighter: #66FFFF;
+  --ifm-color-secondary-lightest: #99FFFF;
+
+  --ifm-color-action: #FF6600; /* Neon Orange - for buttons/interactive elements */
+  --ifm-color-action-dark: #CC5200;
+  --ifm-color-action-light: #FF8033;
+
+  --ifm-color-gray: #D3D3D3; /* Light Gray - accents/text on dark backgrounds */
+  --ifm-color-gray-dark: #A9A9A9;
+
+  /* Text colors */
+  --ifm-font-color-base: var(--ifm-color-emphasis-900); /* Dark text on light background */
+  --ifm-font-color-light: var(--ifm-color-gray); /* Light text on dark background */
+}
+
+/* For dark mode */
+html[data-theme='dark'] {
+  --ifm-color-primary: #00FFFF; /* Electric Cyan */
+  --ifm-color-primary-dark: #00CCCC;
+  --ifm-color-primary-darker: #00BBBB;
+  --ifm-color-primary-darkest: #009999;
+  --ifm-color-primary-light: #33FFFF;
+  --ifm-color-primary-lighter: #66FFFF;
+  --ifm-color-primary-lightest: #99FFFF;
+
+  --ifm-color-secondary: #00008B; /* Deep Blue */
+  --ifm-color-secondary-dark: #00006B;
+  --ifm-color-secondary-darker: #00005A;
+  --ifm-color-secondary-darkest: #000040;
+  --ifm-color-secondary-light: #0000AA;
+  --ifm-color-secondary-lighter: #0000BB;
+  --ifm-color-secondary-lightest: #0000D0;
+
+  --ifm-color-action: #FF6600; /* Neon Orange */
+  --ifm-color-action-dark: #CC5200;
+  --ifm-color-action-light: #FF8033;
+
+  --ifm-color-gray: #A9A9A9; /* Darker gray for accents */
+  --ifm-color-gray-dark: #D3D3D3;
+
+  /* Text colors */
+  --ifm-font-color-base: var(--ifm-color-gray); /* Light text on dark background */
+  --ifm-font-color-light: var(--ifm-color-emphasis-900); /* Dark text on light background */
+}
+
+/* Background gradient for the body */
+body {
+  background: linear-gradient(135deg, #00001a 0%, #000033 100%); /* Dark subtle gradient */
+  color: var(--ifm-font-color-light); /* Default text color for body */
+}
+
+html[data-theme='light'] body {
+  background: linear-gradient(135deg, #e0e0e0 0%, #f0f0f0 100%); /* Light subtle gradient */
+  color: var(--ifm-font-color-base); /* Default text color for body */
+}
+
+/* Font Families */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Roboto Slab', serif;
+  color: var(--ifm-color-primary); /* Use primary color for headings */
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Link Styling */
+a {
+  color: var(--ifm-color-secondary); /* Electric Cyan for links */
+}
+
+a:hover {
+  color: var(--ifm-color-action); /* Neon Orange on hover */
+}
+
+/* Buttons */
+.button--primary {
+  background-color: var(--ifm-color-action);
+  color: white;
+}
+
+.button--primary:hover {
+  background-color: var(--ifm-color-action-dark);
+}
+
+/* Navbar */
+.navbar {
+  background-color: var(--ifm-background-color); /* Use theme background color */
+  border-bottom: 1px solid var(--ifm-color-gray);
+}
+
+.navbar__title {
+  color: var(--ifm-color-primary);
+}
+
+.navbar__link {
+  color: var(--ifm-font-color-light);
+}
+
+.navbar__link--active {
+  color: var(--ifm-color-action);
+}

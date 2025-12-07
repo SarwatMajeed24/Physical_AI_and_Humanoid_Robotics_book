@@ -1,0 +1,39 @@
+{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_GITHUB_PAT"
+      }
+    },
+
+    "firebase": {
+      "command": "firebase",
+      "args": [
+        "mcp",
+        "--dir",
+        "/home/sarwat/myfirebaseapp"
+      ]
+    },
+
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest",
+        "--api-key",
+        "ctx7sk-d4f16ebc-fb66-48a8-bee9-51ab0316509d"
+      ]
+    }
+  },
+  "vercel": {
+      "command": "npx",
+      "args": ["mcp-remote", "https://mcp.vercel.com"]
+    }
+  }
+
+

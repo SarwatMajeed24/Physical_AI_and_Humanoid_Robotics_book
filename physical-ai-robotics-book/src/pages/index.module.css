@@ -1,0 +1,27 @@
+/**
+ * CSS styles for the homepage header hero banner.
+ * This file is imported by index.tsx.
+ */
+
+.heroBanner {
+  padding: 4rem 0;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  /* Placeholder background color - adjust as needed */
+  background-color: var(--ifm-color-primary); 
+}
+
+/* Ensure the feature SVG images are sized appropriately */
+.featureSvg {
+  height: 200px;
+  width: 200px;
+}
+
+/* Styles for the buttons container in the hero banner */
+.buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2rem;
+}

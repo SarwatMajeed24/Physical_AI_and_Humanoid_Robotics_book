@@ -1,0 +1,22 @@
+<svg width="200" height="150" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="200" height="150" fill="#f0f0f0"/>
+  <text x="50%" y="20%" font-family="Arial" font-size="16" fill="#333" text-anchor="middle">VSLAM Pipeline</text>
+  <rect x="10" y="40" width="50" height="20" fill="#a0e0a0"/>
+  <text x="35" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Camera</text>
+  <rect x="75" y="40" width="50" height="20" fill="#e0a0a0"/>
+  <text x="100" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Features</text>
+  <rect x="140" y="40" width="50" height="20" fill="#a0a0e0"/>
+  <text x="165" y="55" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Matching</text>
+  <line x1="60" y1="50" x2="75" y2="50" stroke="#333" stroke-width="2"/>
+  <line x1="125" y1="50" x2="140" y2="50" stroke="#333" stroke-width="2"/>
+  <rect x="10" y="80" width="50" height="20" fill="#a0e0a0"/>
+  <text x="35" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Pose Est.</text>
+  <rect x="75" y="80" width="50" height="20" fill="#e0a0a0"/>
+  <text x="100" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Optim.</text>
+  <rect x="140" y="80" width="50" height="20" fill="#a0a0e0"/>
+  <text x="165" y="95" font-family="Arial" font-size="10" fill="#000" text-anchor="middle">Map</text>
+  <line x1="60" y1="90" x2="75" y2="90" stroke="#333" stroke-width="2"/>
+  <line x1="125" y1="90" x2="140" y2="90" stroke="#333" stroke-width="2"/>
+  <line x1="35" y1="60" x2="35" y2="80" stroke="#333" stroke-width="2"/>
+  <line x1="165" y1="60" x2="165" y2="80" stroke="#333" stroke-width="2"/>
+</svg>
